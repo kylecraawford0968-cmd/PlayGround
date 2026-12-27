@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101619">
+  <title>Whiteout — The Throat of Winter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="scene" aria-label="First-person winter adventure scene"></canvas>
+    <div class="vignette"></div>
+    <div class="film-grain"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Whiteout home"><span class="brand-mark">W</span><span>WHITEOUT <i> / FIELD NOTES 07</i></span></a>
+      <button id="settings-toggle" class="settings-button" aria-expanded="false"><span class="gear">⚙</span><span>SETTINGS</span></button>
+    </header>
+    <section class="hud" aria-live="polite">
+      <div class="location"><span class="live-dot"></span><span id="location-name">THE THROAT</span><span class="location-divider">—</span><span id="location-detail">UNKNOWN TERRITORY</span></div>
+      <div class="vitals"><div class="vital-label"><span>CONDITION</span><span id="health-value">100%</span></div><div class="health-track"><div id="health-fill"></div></div></div>
+    </section>
+    <section id="settings" class="settings-panel" aria-hidden="true">
+      <div class="settings-heading"><div><span class="eyebrow">FIELD OPTIONS</span><h2>Make it yours.</h2></div><button id="close-settings" class="close-button" aria-label="Close settings">×</button></div>
+      <label class="setting-row"><span><b>Impact effects</b><small>Show red impact flashes during danger</small></span><input id="impact-toggle" type="checkbox" checked><i class="switch"></i></label>
+      <label class="setting-row"><span><b>Unsettling sounds</b><small>Breath, snow, and soft creature sounds</small></span><input id="sound-toggle" type="checkbox" checked><i class="switch"></i></label>
+      <p class="settings-note">Sound is generated locally. No external audio or graphic imagery.</p>
+    </section>
+    <div id="crosshair" class="crosshair" aria-hidden="true"><i></i><i></i></div>
+    <div id="toast" class="toast" aria-live="assertive"></div>
+    <section id="intro-card" class="story-card">
+      <div class="card-kicker"><span class="kicker-line"></span> FIELD RECORDING 07</div>
+      <h1>Inside the<br><em>White Wolf.</em></h1>
+      <p>You wake between rows of ivory teeth. A winter forest glows beyond the open jaws. The animal breathes around you—slow, warm, and impossibly vast.</p>
+      <div class="card-meta"><span>FIRST-PERSON SURVIVAL</span><span>◆</span><span>ONE WAY OUT</span></div>
+      <button id="begin-button" class="primary-button">WAKE UP <span>→</span></button>
+    </section>
+    <section id="choice-card" class="choice-card hidden">
+      <div class="card-kicker"><span class="kicker-line"></span> WHAT WILL YOU DO?</div>
+      <h2>Two paths.<br><em>Choose quickly.</em></h2>
+      <div class="choice-list">
+        <button id="throat-choice" class="choice-button"><span class="choice-number">01</span><span class="choice-copy"><b>Go deeper</b><small>Follow the narrowing passage.</small></span><span class="choice-arrow">↘</span></button>
+        <button id="exit-choice" class="choice-button"><span class="choice-number">02</span><span class="choice-copy"><b>Climb for the light</b><small>Make a run for the forest.</small></span><span class="choice-arrow">↗</span></button>
+      </div>
+      <p class="tiny-note">Move with <kbd>W A S D</kbd> · look with your mouse</p>
+    </section>
+    <section id="combat-card" class="combat-card hidden">
+      <div class="combat-title"><span class="card-kicker"><span class="kicker-line"></span> THE TREELINE</span><span class="distance-tag" id="distance-tag">DISTANCE 12M</span></div>
+      <h2 id="combat-heading">It followed you out.</h2>
+      <p id="combat-copy">The wolf blocks the way back. Snow hisses through the pines. You can fight for an opening—or turn and run.</p>
+      <div class="combat-actions"><button id="strike-button" class="primary-button">STRIKE <span>✦</span></button><button id="dodge-button" class="secondary-button">DODGE <span>↗</span></button><button id="escape-button" class="run-button">RUN FOR THE TREES <span>→</span></button></div>
+      <div class="combat-hint"><span class="hint-key">SPACE</span> strike <span class="hint-sep">/</span><span class="hint-key">SHIFT</span> dodge <span class="hint-sep">/</span><span class="hint-key">E</span> run</div>
+    </section>
+    <section id="pin-card" class="pin-card hidden">
+      <div class="danger-label"><span class="danger-dot"></span> PINNED · KEEP MOVING</div>
+      <h2>Push free!</h2><p id="pin-copy">The wolf has you pinned in the snow. Tap fast to break loose.</p>
+      <button id="struggle-button" class="primary-button struggle-button">STRUGGLE <span>0 / 8</span></button>
+      <div class="struggle-track"><i id="struggle-fill"></i></div><div class="tap-hint">TAP THE BUTTON OR PRESS <kbd>SPACE</kbd> RAPIDLY</div>
+    </section>
+    <section id="ending-card" class="ending-card hidden">
+      <div class="ending-symbol">✳</div><div class="card-kicker">FIELD NOTES END HERE</div><h2 id="ending-title">Lost in the whiteout.</h2><p id="ending-copy">The forest swallows the trail. For now, the story is over.</p><button id="retry-button" class="primary-button">TRY AGAIN <span>↻</span></button>
+    </section>
+    <div class="bottom-hint" id="bottom-hint"><span class="mouse-icon">⌖</span><span>LOOK AROUND</span><span class="hint-sep">·</span><span>THE JAWS WILL NOT STAY OPEN</span></div>
+    <div class="interaction-prompt hidden" id="interaction-prompt">PRESS <kbd>E</kbd> TO CLIMB OUT</div>
+    <footer><span>AN INTERACTIVE WINTER TALE</span><span class="footer-center">SOUND & VISUALS CAN BE ADJUSTED <button id="footer-settings">HERE</button></span><span>NO TWO RUNS ALIKE</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
